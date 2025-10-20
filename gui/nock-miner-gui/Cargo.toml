@@ -1,0 +1,32 @@
+[package]
+name = "nock-miner-gui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# GUI
+eframe = { version = "0.28", default-features = false, features = ["wgpu", "x11", "wayland"] }
+egui = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "2"
+dirs = { workspace = true }
+tracing = { workspace = true }
+
+# Process & async
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "io-util", "process", "signal", "fs", "net", "sync", "time"] }
+
+# System info
+num_cpus = { workspace = true }
+
+# Optional UX helpers
+qrcode = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
+
+[features]
+default = []
+
+[package.metadata]
+# Placeholder for bundling configuration in future
